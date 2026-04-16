@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-on-surface: #2b3531;
+  --color-on-primary-container: #005d4a;
+  --color-surface-container-high: #e1eae5;
+  --color-primary-fixed: #92f5d6;
+  --color-on-tertiary-container: #215b66;
+  --color-surface: #f6faf7;
+  --color-surface-container: #e8f0eb;
+  --color-secondary-container: #cee9dd;
+  --color-on-surface-variant: #57615d;
+  --color-tertiary-container: #b7eefc;
+  --color-tertiary: #2f6673;
+  --color-surface-bright: #f6faf7;
+  --color-outline: #727d78;
+  --color-surface-container-highest: #dae5df;
+  --color-surface-container-lowest: #ffffff;
+  --color-primary-container: #92f5d6;
+  --color-primary-fixed-dim: #84e7c8;
+  --color-outline-variant: #aab4af;
+  --color-on-secondary: #e4fff3;
+  --color-on-tertiary: #eefbff;
+  --color-surface-container-low: #eff5f1;
+  --color-on-secondary-container: #3f574e;
+  --color-on-primary: #e4fff3;
+  --color-surface-dim: #d2ddd7;
+  --color-secondary: #4c645b;
+  --color-background: #f6faf7;
+  --color-primary: #006c56;
+  --color-error: #a83836;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Be Vietnam Pro", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    font-family: "Be Vietnam Pro", sans-serif;
+    background-color: #f6faf7;
+    color: #2b3531;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #92f5d6;
+    color: #005d4a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    vertical-align: middle;
+    user-select: none;
+  }
+
+  .card-hover {
+    transition-property: background-color, transform, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: ease-out;
+  }
+
+  .card-hover:hover {
+    background-color: #eff5f1;
+  }
+
+  .btn-scale {
+    transition-property: transform, opacity;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  .btn-scale:active {
+    transform: scale(0.95);
+  }
+
+  .glass-header {
+    background-color: rgba(246, 250, 247, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
 }
